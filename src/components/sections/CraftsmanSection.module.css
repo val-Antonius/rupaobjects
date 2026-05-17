@@ -1,0 +1,177 @@
+.section {
+  background-color: var(--color-bg-primary);
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  min-height: 100svh;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Narrow label column on the left */
+.labelCol {
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.verticalLabel {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--color-ink-muted);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+}
+
+/* Profile area — stacked, only active visible */
+.profileArea {
+  position: relative;
+}
+
+.profile {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  border-right: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.profile.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Portrait panel */
+.portraitPanel {
+  padding: 5rem 3rem 5rem 3rem;
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.portrait {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.portraitMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.craftsmanName {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-ink-primary);
+}
+
+.craftsmanCraft {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--color-ink-secondary);
+}
+
+/* Narrative panel */
+.narrativePanel {
+  padding: 5rem 4rem 5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.origin {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-ink-muted);
+}
+
+.bio {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--color-ink-secondary);
+  max-width: 52ch;
+}
+
+.counter {
+  margin-top: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.counterCurrent {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--color-ink-primary);
+  line-height: 1;
+}
+
+.counterSep {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+}
+
+.counterTotal {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+}
+
+/* ===== Responsive — mobile: unpin, vertical layout ===== */
+@media (max-width: 768px) {
+  .section {
+    grid-template-columns: 1fr;
+    min-height: unset;
+  }
+
+  .labelCol {
+    display: none;
+  }
+
+  .profileArea {
+    position: static;
+  }
+
+  .profile {
+    position: static;
+    opacity: 1;
+    pointer-events: auto;
+    display: block;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .portraitPanel {
+    padding: 3rem 1.25rem 2rem;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .narrativePanel {
+    padding: 2rem 1.25rem 3rem;
+    gap: 1.25rem;
+  }
+
+  .counter {
+    margin-top: 1.5rem;
+  }
+}

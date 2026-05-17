@@ -1,25 +1,35 @@
+@import "splitting/dist/splitting.css";
+@import "splitting/dist/splitting-cells.css";
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Background */
+
+  --color-bg-primary: #F7F4F0;       /* Off-white hangat — latar utama galeri */
+  --color-bg-dark: #111110;          /* Near-black — latar untuk panel gelap, footer */
+  --color-bg-surface: #EDE9E3;       /* Permukaan sedikit lebih gelap — hover state, strip */
+  --color-bg-object: #C9BCA8;        /* Warna placeholder benda/foto — tone tanah netral */
+
+  /* Typographic / Content */
+  --color-ink-primary: #111110;      /* Teks utama */
+  --color-ink-secondary: #888070;    /* Teks pendukung, caption, label muted */
+  --color-ink-muted: #C9BCA8;        /* Teks sangat muted, dekoratif */
+  --color-ink-inverse: #F7F4F0;      /* Teks di atas latar gelap */
+  --color-ink-inverse-muted: #6B6560; /* Teks muted di atas latar gelap */
+
+  /* Accent — berubah per koleksi, ini adalah default */
+  --color-accent: #C9BCA8;           /* Satu aksen tanah — border aktif, highlight tipis */
+
+  /* Border */
+  --color-border: #D0C8BC;           /* Border utama — halus, seperti garis pensil */
+  --color-border-strong: #111110;    /* Border tegas — digunakan hemat untuk emphasis */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html,
-body {
+html, body {
   max-width: 100vw;
   overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg-primary);
+  color: var(--color-ink-primary);
+  font-family: var(--font-body), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -35,8 +45,28 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+::selection {
+  background: var(--color-ink-primary);
+  color: var(--color-bg-primary);
+}
+
+/* Lenis */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
 }
