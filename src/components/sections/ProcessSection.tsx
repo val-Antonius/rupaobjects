@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { useGSAP } from "@/lib/gsap";
 import gsap from "gsap";
 import ProcessStep from "@/components/ui/ProcessStep";
@@ -75,11 +76,14 @@ export default function ProcessSection() {
             <div
               ref={imageRef}
               className={styles.editorialImage}
-              role="img"
-              aria-label="Seorang pengrajin sedang mengerjakan karya dengan tangan"
-              style={{ backgroundColor: "var(--color-bg-surface)" }}
             >
-              {/* TODO: Ganti dengan foto proses kerja pengrajin final */}
+              <Image
+                src="/images/process-editorial.jpg"
+                alt="Seorang pengrajin sedang mengerjakan karya dengan tangan"
+                fill
+                className={styles.editorialImg}
+                sizes="100vw"
+              />
             </div>
           </div>
         </div>

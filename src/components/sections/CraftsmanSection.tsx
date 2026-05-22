@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { usePinnedSection } from "@/hooks/usePinnedSection";
 import { CraftsmanItem } from "@/types";
 import styles from "./CraftsmanSection.module.css";
@@ -42,11 +43,16 @@ export default function CraftsmanSection({ craftsmen }: CraftsmanSectionProps) {
             <div className={styles.portraitPanel}>
               <div
                 className={styles.portrait}
-                style={{ backgroundColor: craftsman.placeholder }}
                 role="img"
                 aria-label={`Portrait ${craftsman.name}`}
               >
-                {/* TODO: Ganti src dengan foto pengrajin final */}
+                <Image
+                  src={craftsman.src}
+                  alt={`Portrait ${craftsman.name}`}
+                  fill
+                  className={styles.portraitImage}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                />
               </div>
               <div className={styles.portraitMeta}>
                 <p className={styles.craftsmanName}>{craftsman.name}</p>

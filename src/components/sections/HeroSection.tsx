@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useCharReveal } from "@/hooks/useCharReveal";
 import { useCurtainReveal } from "@/hooks/useCurtainReveal";
 import StatBar from "@/components/ui/StatBar";
@@ -76,12 +77,13 @@ export default function HeroSection() {
             data-cursor="view"
           >
             <div ref={imageInnerRef} className={styles.imageInner}>
-              {/* TODO: Ganti src dengan foto karya final */}
-              <div
+              <Image
+                src="/images/hero-main.jpg"
+                alt="Karya keramik pilihan koleksi musim ini"
+                fill
                 className={styles.imagePlaceholder}
-                style={{ backgroundColor: "#888070" }}
-                role="img"
-                aria-label="Karya keramik pilihan koleksi musim ini"
+                priority
+                sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
           </div>

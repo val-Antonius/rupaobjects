@@ -35,7 +35,6 @@ export default function GalleryImage({ src, alt, placeholderColor, priority }: G
           sizes="(max-width: 768px) 100vw, 50vw"
         />
       </div>
-      {/* TODO: Ganti src dengan foto karya final */}
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useGSAP } from "@/lib/gsap";
 import gsap from "gsap";
 import { useCurtainReveal } from "@/hooks/useCurtainReveal";
@@ -47,12 +48,12 @@ function ObjectCard({ object, featured, delay = 0 }: ObjectCardProps) {
       {/* Gambar */}
       <div className={styles.imageContainer}>
         <div ref={imageRef} className={styles.imageInner}>
-          {/* TODO: Ganti src dengan foto karya final */}
-          <div
+          <Image
+            src={object.src}
+            alt={`${object.name} — ${object.material}`}
+            fill
             className={styles.imagePlaceholder}
-            style={{ backgroundColor: object.placeholder }}
-            role="img"
-            aria-label={`${object.name} — ${object.material}`}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         </div>
       </div>

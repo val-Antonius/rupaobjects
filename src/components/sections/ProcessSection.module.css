@@ -59,6 +59,13 @@
   width: 100%;
   aspect-ratio: 16 / 7;
   border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.editorialImg {
+  object-fit: cover;
+  object-position: center;
 }
 
 /* ===== Responsive ===== */
